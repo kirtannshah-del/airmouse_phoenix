@@ -1,0 +1,63 @@
+# Parameters for the simulated maze mission (maze.launch.py).
+safety_filter:
+  ros__parameters:
+    # Sim iris rotor tips reach ~0.35 m sideways, but the swept-path check must leave room for
+    # small cross-track errors in 1 m corridors (wall face at 0.45 m): half-width 0.32 m.
+    # The hard bubble below still protects the props. Real AirMouse (<=45 cm): radius 0.225.
+    drone_radius: 0.30        # m
+    path_margin: 0.02         # m
+    # 1 m corridors put walls 0.5 m from the centre line, so stop/slow distances must be below
+    # that or small re-centring moves get frozen. Rotor tips 0.35 m + 0.10 m margin = 0.45 m.
+    stop_distance: 0.45       # m — obstacle in path this close -> speed 0
+    slow_distance: 0.80       # m
+    bubble_radius: 0.34       # m — sim iris rotor reach 0.32 m + 2 cm; equals the explorer's gap_half_width
+    repel_radius: 0.40        # m — gently push AWAY from anything closer than this (bubble only stops approach)
+    repel_gain: 1.5           # m/s per m inside repel_radius (0 = off)
+    repel_max_speed: 0.15     # m/s
+    max_linear_speed: 0.5     # m/s
+    max_vertical_speed: 0.3
+    max_yaw_rate: 0.5236
+    max_accel: 1.0            # m/s^2 in MISSION time (sim time in Gazebo). Was 0.5 per wall second = 1.1-1.85 m/s^2
+                              # in sim time, depending on how slowly the simulator ran; now the same everywhere.
+    min_valid_range: 0.3
+    max_valid_range: 8.0
+    scan_timeout: 1.0         # sim runs ~0.35x real time: 10 Hz LiDAR arrives ~3.5x per wall second
+    cmd_timeout: 0.5
+    stop_tail: 1.0
+    rate_hz: 20.0
+    output_topic: /mavros/setpoint_velocity/cmd_vel
+
+maze_explorer:
+  ros__parameters:
+    # All times are mission-clock seconds = SIMULATION time in Gazebo (= real-world time), wall time on the drone.
+    altitude: 1.1             # m (CLAUDE.md §7)
+    speed_new: 0.35           # m/s into a new cell (careful mapping)
+    speed_known: 0.5          # m/s along A* routes through known cells
+    arrive_tolerance: 0.15    # m
+    stuck_s: 8.0              # no progress this long -> re-centre; twice on the same edge -> treat as wall
+    max_explore_s: 0.0        # flight-time budget for exploring (s), then A* home. 0 = visit everything
+    # wall detection
+    measure_scans: 6          # LiDAR scans voted per close-range look at a cell's 4 edges
+    ray_half_angle_deg: 8.0   # width of each "ray" (+-deg) pointed at an edge
+    nudge_distance: 0.12      # m — closer look; stays outside the LiDAR 0.30 m blind zone (wall then 0.38 m away)
+    max_rechecks: 40          # closer looks at conflicting edges / walls next to unvisited cells
+    align_grid: true          # fit the 1 m grid to the SLAM walls (small rotation + shift)
+    settle_s: 1.0             # s hover at corners and before doorway retries (grid snap fixes along-track there)
+    lidar_centering: true     # centre between the side walls using the LiDAR (map only where no side wall)
+    # sliding-window obstacle avoidance (2D LiDAR plane only)
+    avoid_obstacles: true
+    gap_half_width: 0.34      # half-width of the clear strip = safety_filter bubble_radius (must match, else the
+                              # filter brakes a slide the window accepted). 0.38 was too tight for 0.98 m corridors
+                              # with ~0.1 m position error (false holds/slides). AirMouse: ~0.26
+    gap_max_offset: 0.5       # furthest sideways slide to get around something (m)
+    touch_distance: 0.33      # LiDAR return closer than this = props would touch (sim iris; AirMouse ~0.23)
+    # camera heading: 'off' keep the start heading (fly sideways/backwards), 'new' turn to face each NEW cell
+    # (turning while moving), 'all' face every move (+16-29 min on a 15x15: not worth it)
+    face_travel: 'new'        # measured 6x6: 4.1 min vs 4.6 min, map error unchanged (<= 0.10 m)
+    yaw_rate: 0.4             # rad/s
+    perimeter_walls: true     # NIDAR arena is enclosed: outer edges are walls except the entrance
+    output_dir: ~/airmouse_ws/runs
+
+ekf_monitor:
+  ros__parameters:
+    flow_mode: true

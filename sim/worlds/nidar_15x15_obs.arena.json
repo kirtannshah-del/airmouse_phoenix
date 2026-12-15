@@ -1,0 +1,21 @@
+{
+ "size": [
+  15,
+  15
+ ],
+ "cell": 1.0,
+ "entry": [
+  7,
+  0
+ ],
+ "pad": [
+  7,
+  -1
+ ],
+ "wall_thickness": 0.02,
+ "start_world": [
+  7.5,
+  -0.5
+ ],
+ "start_yaw_world": 1.5707963267948966
+}

@@ -1,0 +1,60 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Name: SLAM map
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Alpha: 0.8
+      Color Scheme: map
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+        Depth: 5
+      Size (m): 0.05
+      Color Transformer: FlatColor
+      Color: 255; 0; 255
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR + camera obstacles (scan_fused)
+      Enabled: true
+      Topic:
+        Value: /scan_fused
+        Reliability Policy: Best Effort
+        Depth: 5
+      Size (m): 0.04
+      Color Transformer: FlatColor
+      Color: 0; 255; 255
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Grid / visited cells
+      Enabled: true
+      Topic:
+        Value: /airmouse/grid_markers
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 0.5
+  Global Options:
+    Fixed Frame: map
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 40
+      X: 0
+      Y: 7
+Window Geometry:
+  Width: 1100
+  Height: 800

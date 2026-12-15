@@ -1,0 +1,43 @@
+AirMouse mission result â€” maze_6x6 â€” 20261108_111608
+cells visited: 36 / 36
+moves: 36 to new cells + 34 through known cells (A*), 0 close re-checks
+distance flown: 75 m
+REAL-WORLD FLIGHT TIME (takeoff -> landed): 4.6 min (277 s)   [simulation clock]
+  of which exploring: 4.4 min   (this sim took 13.7 min of computer time)
+grid alignment to map: rot -0.25 deg, shift (-0.01, +0.01) m
+
+Map built in flight (# = wall, ? = unknown, v = visited):
++---+---+---+---+---+---+
+| v | v   v | v   v   v |
++   +   +   +   +---+---+
+| v | v   v | v | v   v |
++   +---+   +   +   +   +
+| v   v | v   v | v   v |
++   +---+   +---+   +---+
+| v | v | v   v   v   v |
++   +   +   +   +---+   +
+| v   v   v   v | v | v |
++   +   +---+   +   +   +
+| v | v | v   v   v   v |
++---+---+---+   +---+---+
+              P   <- launch pad / entry
+
+Ground truth (for scoring only â€” S = survivor):
++---+---+---+---+---+---+
+|   |       |           |
++   +   +   +   +---+---+
+|   | S     |   |       |
++   +---+   +   +   +   +
+|       |       | S     |
++   +---+   +---+   +---+
+|   |   |               |
++   +   +   +   +---+   +
+|               |   |   |
++   +   +---+   +   +   +
+|   |   |               |
++---+---+---+   +---+---+
+              P   <- launch pad / entry
+
+GRID SCORE (judge-style, all 4 edges of a 1 m cell correct): 36/36 = 100.0 %
+edge accuracy: 84/84 = 100.0 %
+â‰ˆ NIDAR mapping points: 220 / 220

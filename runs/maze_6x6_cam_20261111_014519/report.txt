@@ -1,0 +1,56 @@
+AirMouse mission result — maze_6x6_cam — 20261111_014519
+cells visited: 36 / 36
+moves: 36 to new cells + 32 through known cells (A*), 0 close re-checks, 19 settle hovers, 0 arrivals by the wall ahead, 0 wall-ahead re-checks
+side-wall position corrections while moving: 591 applied, 0 rejected
+arrivals beside an obstacle: 2; cell bookkeeping corrected from the position: 0
+distance flown: 73 m
+near-touches (LiDAR return inside rotor reach 0.33 m): 0, closest 0.37 m
+REAL-WORLD FLIGHT TIME (takeoff -> landed): 4.5 min (272 s)   [simulation clock]
+  of which exploring: 4.3 min   (this sim took 8.5 min of computer time)
+grid alignment to map: rot +0.25 deg, shift (-0.01, -0.05) m
+
+Map built in flight (# = wall, ? = unknown, v = visited):
++---+---+---+---+---+---+
+| v | v   v | v   v   v |
++   +   +   +   +---+---+
+| v | v   v | v | v   v |
++   +---+   +   +   +   +
+| v   v | v   v | v   v |
++   +---+   +---+   +---+
+| v | v | v   v   v   v |
++   +   +   +   +---+   +
+| v   v   v   v | v | v |
++   +   +---+   +   +   +
+| v | v | v   v   v   v |
++---+---+---+   +---+---+
+              P   <- launch pad / entry
+
+CAMERA: looked at 2 cells before entering them (floor not seen yet) and at 0 cells across a room; cells with under 30 % of the floor seen at the end: 0
+
+CAMERA: survivors found: 2
+  survivor in cell (4, 3) at (4.35, 3.26) m - 120 frames
+  survivor in cell (1, 4) at (1.70, 4.60) m - 102 frames
+CAMERA: obstacles below the LiDAR plane: 1
+  obstacle at (4.89, 4.46) m, cell (4, 4)
+SURVIVOR SCORE: 2/2 in the correct cell, 0 wrong cell / false alarm, missed: none
+CAMERA OBSTACLE SCORE: 1/1 low obstacles found, 0 extra (extra = seen by the camera where the truth file has none)
+
+Ground truth (for scoring only — S = survivor):
++---+---+---+---+---+---+
+|   |       |           |
++   +   +   +   +---+---+
+|   | S     |   |       |
++   +---+   +   +   +   +
+|       |       | S     |
++   +---+   +---+   +---+
+|   |   |               |
++   +   +   +   +---+   +
+|               |   |   |
++   +   +---+   +   +   +
+|   |   |               |
++---+---+---+   +---+---+
+              P   <- launch pad / entry
+
+GRID SCORE (judge-style, all 4 edges of a 1 m cell correct): 36/36 = 100.0 %
+edge accuracy: 84/84 = 100.0 %
+≈ NIDAR mapping points: 220 / 220

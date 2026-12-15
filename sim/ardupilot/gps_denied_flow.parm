@@ -1,0 +1,45 @@
+# AirMouse GPS-denied SITL config: optical flow (velocity) + downward rangefinder (height).
+# Loaded by maze.launch.py via sim_vehicle.py --add-param-file (after a -w parameter wipe).
+# Names verified against ~/ardupilot source and Tools/autotest/arducopter.py (2026-11-07).
+# CLAUDE.md §6 "source set 2 (fallback, flow)" — the SLAM ExternalNav set 1 comes later.
+
+# --- no GPS at all (NIDAR rule) ---
+GPS1_TYPE        0
+SIM_GPS1_ENABLE  0
+
+# --- optical flow (PMW3901-class on the real drone; SITL-simulated here) ---
+SIM_FLOW_ENABLE  1
+FLOW_TYPE        10
+
+# --- downward rangefinder (TF-Luna on the real drone) ---
+# In sim the distance comes from the Gazebo down LiDAR on airmouse_iris (JSON rng_1);
+# type 100 = SITL driver that reads that value.
+RNGFND1_TYPE     100
+RNGFND1_ORIENT   25
+RNGFND1_MIN      0.05
+RNGFND1_MAX      8.0
+
+# --- EKF3 sources: no absolute position, velocity from flow, height from rangefinder ---
+EK3_SRC1_POSXY   0
+EK3_SRC1_VELXY   5
+EK3_SRC1_VELZ    0
+EK3_SRC1_POSZ    2
+EK3_SRC1_YAW     1
+
+# --- telemetry rates to the companion computer (Hz) ---
+# Position (LOCAL_POSITION_NED) and attitude at 30 Hz: at the old 4-5 Hz the drone's position reached ROS in
+# 10 cm steps at 0.5 m/s (measured 2026-11-10). Everything else stays at 4 Hz. MAVProxy is started with
+# --streamrate=-1 so it does not reset these (it re-requested 4 Hz every few seconds); asking MAVProxy for
+# 30 Hz on ALL streams made it the bottleneck and the sim ran 3x slower.
+# Names: this ArduPilot (4.8-dev) calls them MAVn_* (verified in libraries/GCS_MAVLink/GCS_MAVLink_Parameters.cpp
+# and GCS.cpp, 2026-11-10); ArduPilot 4.6 and older call them SRn_* (SR0_POSITION ...). MAV1 = first MAVLink port.
+# Real drone: set the same _POSITION / _EXTRA1 on the serial port the Pi is wired to.
+MAV1_POSITION     30
+MAV1_EXTRA1       30
+MAV1_RAW_SENS     4
+MAV1_EXT_STAT     4
+MAV1_RC_CHAN      4
+MAV1_RAW_CTRL     4
+MAV1_EXTRA2       4
+MAV1_EXTRA3       4
+MAV1_PARAMS       10

@@ -1,0 +1,18 @@
+safety_filter:
+  ros__parameters:
+    drone_radius: 0.225       # m  — half of 45 cm overall incl. guards
+    path_margin: 0.1          # m  — extra side clearance for the swept path
+    stop_distance: 0.5        # m  — obstacle in path this close -> speed 0
+    slow_distance: 1.0        # m  — obstacle in path -> start slowing
+    bubble_radius: 0.35       # m  — hard bubble from centre (~12 cm gap to guards)
+    max_linear_speed: 0.6     # m/s (CLAUDE.md §7: 0.3 new / 0.5-0.6 known)
+    max_vertical_speed: 0.3   # m/s
+    max_yaw_rate: 0.5236      # rad/s = 30 deg/s
+    max_accel: 0.5            # m/s^2
+    min_valid_range: 0.3      # m  — ignore own frame / guards
+    max_valid_range: 8.0      # m  — ignore tilt artefacts
+    scan_timeout: 0.5         # s
+    cmd_timeout: 0.5          # s
+    stop_tail: 1.0            # s of zero velocity after commands stop, then silent
+    rate_hz: 20.0
+    output_topic: /mavros/setpoint_velocity/cmd_vel

@@ -1,0 +1,16 @@
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.a
+.vscode/
+.DS_Store
+*.log
+*.tlog
+*.bin
+*.rlog
+*.pgm
+*.yaml.bak

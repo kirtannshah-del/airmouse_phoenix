@@ -1,0 +1,98 @@
+AirMouse mission result — nidar_15x15_cam — 20261111_055145
+cells visited: 225 / 225
+moves: 225 to new cells + 197 through known cells (A*), 0 close re-checks, 138 settle hovers, 5 arrivals by the wall ahead, 0 wall-ahead re-checks
+side-wall position corrections while moving: 3983 applied, 0 rejected
+arrivals beside an obstacle: 1; cell bookkeeping corrected from the position: 0
+distance flown: 463 m
+near-touches (LiDAR return inside rotor reach 0.33 m): 0, closest 0.34 m
+REAL-WORLD FLIGHT TIME (takeoff -> landed): 27.2 min (1633 s)   [simulation clock]
+  of which exploring: 26.9 min   (this sim took 81.0 min of computer time)
+grid alignment to map: rot +2.00 deg, shift (+0.03, +0.01) m
+
+Map built in flight (# = wall, ? = unknown, v = visited):
++---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+| v   v   v   v | v   v | v | v | v   v   v   v | v   v   v |
++   +---+---+   +   +   +   +   +   +   +   +---+   +   +   +
+| v   v   v | v | v   v | v   v   v | v | v   v   v | v   v |
++   +---+   +---+---+   +   +---+---+---+   +   +---+---+---+
+| v | v   v | v   v | v | v | v   v   v   v | v | v | v   v |
++   +---+   +   +---+   +   +   +   +---+   +---+   +---+   +
+| v | v | v   v | v   v | v   v | v   v | v   v | v   v | v |
++   +   +   +---+   +   +   +   +---+   +---+---+   +   +   +
+| v   v   v | v   v | v   v | v   v | v | v   v | v   v   v |
++   +---+---+---+   +---+---+   +---+   +   +---+   +   +---+
+| v   v | v   v   v   v | v   v   v | v   v   v   v   v   v |
++   +---+---+---+---+   +   +---+   +   +---+---+   +   +   +
+| v   v   v   v   v   v   v | v | v   v | v   v | v | v   v |
++---+   +   +---+   +---+   +   +---+---+   +   +   +---+   +
+| v | v | v   v | v | v | v | v   v | v | v   v | v | v   v |
++   +   +---+   +   +   +   +---+   +   +---+   +---+   +   +
+| v | v | v   v | v   v   v   v   v | v   v   v | v   v   v |
++   +   +   +   +   +   +---+---+---+---+   +---+---+   +---+
+| v | v   v   v | v   v | v   v | v   v   v | v   v | v | v |
++   +   +   +   +---+---+   +   +---+   +   +   +   +---+   +
+| v   v | v | v | v   v | v   v | v   v | v | v   v | v   v |
++---+---+   +   +   +   +   +   +---+   +   +---+   +   +   +
+| v   v   v | v | v   v | v | v   v   v   v | v | v   v   v |
++---+   +---+   +---+   +   +   +---+---+   +   +   +   +---+
+| v | v   v | v | v   v | v | v   v | v   v   v   v | v   v |
++   +   +   +   +   +   +---+   +   +   +---+   +---+   +   +
+| v | v   v | v | v | v   v   v | v   v   v | v   v | v | v |
++   +---+---+   +   +   +---+---+   +---+---+   +---+---+   +
+| v   v   v   v   v | v   v | v   v   v | v   v   v | v   v |
++---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+
+                              P   <- launch pad / entry
+
+CAMERA: looked at 1 cells before entering them (floor not seen yet) and at 12 cells across a room; cells with under 30 % of the floor seen at the end: 0
+
+CAMERA: survivors found: 6
+  survivor in cell (5, 3) at (5.45, 3.52) m - 21 frames
+  survivor in cell (1, 1) at (1.36, 1.46) m - 36 frames
+  survivor in cell (4, 13) at (4.80, 13.62) m - 62 frames
+  survivor in cell (13, 13) at (13.61, 13.54) m - 26 frames
+  survivor in cell (10, 8) at (10.43, 8.59) m - 61 frames
+  survivor in cell (11, 5) at (11.48, 5.53) m - 53 frames
+CAMERA: obstacles below the LiDAR plane: 3
+  obstacle at (5.47, 13.86) m, cell (5, 13)
+  obstacle at (13.93, 14.46) m, cell (13, 14)
+  obstacle at (11.49, 7.87) m, cell (11, 7)
+SURVIVOR SCORE: 6/6 in the correct cell, 0 wrong cell / false alarm, missed: none
+CAMERA OBSTACLE SCORE: 3/3 low obstacles found, 0 extra (extra = seen by the camera where the truth file has none)
+
+Ground truth (for scoring only — S = survivor):
++---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+|               |       |   |   |               |           |
++   +---+---+   +   +   +   +   +   +   +   +---+   +   +   +
+|           |   | S     |           |   |           | S     |
++   +---+   +---+---+   +   +---+---+---+   +   +---+---+---+
+|   |       |       |   |   |               |   |   |       |
++   +---+   +   +---+   +   +   +   +---+   +---+   +---+   +
+|   |   |       |       |       |       |       |       |   |
++   +   +   +---+   +   +   +   +---+   +---+---+   +   +   +
+|           |       |       |       |   |       |           |
++   +---+---+---+   +---+---+   +---+   +   +---+   +   +---+
+|       |               |           |                       |
++   +---+---+---+---+   +   +---+   +   +---+---+   +   +   +
+|                           |   |       | S     |   |       |
++---+   +   +---+   +---+   +   +---+---+   +   +   +---+   +
+|   |   |       |   |   |   |       |   |       |   |       |
++   +   +---+   +   +   +   +---+   +   +---+   +---+   +   +
+|   |   |       |                   |           |           |
++   +   +   +   +   +   +---+---+---+---+   +---+---+   +---+
+|   |           |       |       |           | S     |   |   |
++   +   +   +   +---+---+   +   +---+   +   +   +   +---+   +
+|       |   |   |       |       |       |   |       |       |
++---+---+   +   +   +   +   +   +---+   +   +---+   +   +   +
+|           |   |     S |   |               |   |           |
++---+   +---+   +---+   +   +   +---+---+   +   +   +   +---+
+|   |       |   |       |   |       |               |       |
++   +   +   +   +   +   +---+   +   +   +---+   +---+   +   +
+|   | S     |   |   |           |           |       |   |   |
++   +---+---+   +   +   +---+---+   +---+---+   +---+---+   +
+|                   |       |           |           |       |
++---+---+---+---+---+---+---+   +---+---+---+---+---+---+---+
+                              P   <- launch pad / entry
+
+GRID SCORE (judge-style, all 4 edges of a 1 m cell correct): 225/225 = 100.0 %
+edge accuracy: 480/480 = 100.0 %
+≈ NIDAR mapping points: 220 / 220
